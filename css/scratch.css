@@ -1,0 +1,133 @@
+.title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+
+    
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: rgb(250, 207, 218);
+    box-sizing: border-box;
+}
+
+* {
+    box-sizing: inherit;
+}
+
+.center-block {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* .centerphotoright {
+    height: auto;
+    width: 500px;
+    margin-right: 250px;
+}
+
+.centerphotoleft {
+    height: auto;
+    width: 500px;
+    margin-left: 250px;
+} */
+
+
+a {
+color: rgb(92, 24, 43);
+text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.nav-link:visited {
+    color:rgb(172, 0, 49)
+}
+
+/* .common {
+    position: absolute;
+    border: 2px solid white;
+} */
+
+.header {
+    width: 50%;
+    margin: 0 auto;
+    align-items: center;
+    display: flex;
+}
+
+.flowertitle {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0; 
+    color: rgb(136, 7, 54);
+}
+
+.main {
+    width: 50%;
+    margin: 0 auto;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+
+/* .images {
+    width: 50%;
+    margin: 0 auto;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+} */
+
+.images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+}
+
+.images img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.tableau {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.tableauPlaceholder {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 800px;
+    box-sizing: border-box;
+}
+
+.beautifulflowers {
+    color: rgb(181, 40, 63);
+}
+

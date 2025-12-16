@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flower Memory Match</title>
+ <link href="../css/app.css" rel="stylesheet" />
+ <style>
+ 
+ 
+ 
+ 
+ body {
+    font-family: Arial, sans-serif;
+    /* display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; */
+    margin: 0;
+    height: 100vh;
+    background: rgb(250, 207, 218);
+    }
+
+.navbar-nav {
+  justify-content: center;
+}
+
+    .header {
+    width: 50%;
+    margin: 0 auto;
+    align-items: center;
+    display: flex;
+}
+    a {
+color: rgb(92, 24, 43);
+text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.nav-link:visited {
+    color:rgb(172, 0, 49)
+}
+    .game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 120px);
+    grid-gap: 15px;
+    }
+    .card {
+    width: 120px;
+    height: 120px;
+    background: #ff005d;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border-color: #840031;
+    border-width: 4px;
+    border-style: solid;
+    }
+    .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;              /* hidden by default */
+    transition: opacity 0.3s;
+    }
+    .card.flipped img {
+    opacity: 1;              /* show photo when flipped */
+    }</style>
+</head>
+<body>
+              <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <!-- <a class="navbar-brand" href="#page-top">Alexis Gladding</a> -->
+                <!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"> -->
+                    <i class="fas fa-bars ms-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                             <li class="nav-item"><a class="nav-link" href="../index.html">Professional Page</a></li>
+                          <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch Page</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    <div class="container">
+  <h1>Flower Matching Game</h1>
+  <p>Match all the pairs to win!</p>
+  <div class="game-board" id="gameBoard"></div>
+  </div>
+
+  <script>
+    // Replace these with paths to your own photos
+    const photos = [
+      "../assets/img/21.jpg","../assets/img/22.jpg","../assets/img/23.jpg","../assets/img/24.jpg",
+      "../assets/img/25.jpg","../assets/img/26.jpg","../assets/img/27.jpg","../assets/img/28.jpg"
+    ];
+    let cards = [...photos, ...photos]; // duplicate for pairs
+    let flippedCards = [];
+    let matchedCount = 0;
+
+    // Shuffle cards
+    cards.sort(() => 0.5 - Math.random());
+
+    const board = document.getElementById("gameBoard");
+
+    // Create cards
+    cards.forEach((photo) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.dataset.photo = photo;
+
+      const img = document.createElement("img");
+      img.src = photo;
+      card.appendChild(img);
+
+      card.addEventListener("click", () => flipCard(card));
+      board.appendChild(card);
+    });
+
+    function flipCard(card) {
+      if (flippedCards.length < 2 && !card.classList.contains("flipped")) {
+        card.classList.add("flipped");
+        flippedCards.push(card);
+
+        if (flippedCards.length === 2) {
+          checkMatch();
+        }
+      }
+    }
+
+    function checkMatch() {
+      const [card1, card2] = flippedCards;
+      if (card1.dataset.photo === card2.dataset.photo) {
+        matchedCount += 2;
+        flippedCards = [];
+        if (matchedCount === cards.length) {
+          setTimeout(() => alert("🎉 You matched all the photos!"), 500);
+        }
+      } else {
+        setTimeout(() => {
+          card1.classList.remove("flipped");
+          card2.classList.remove("flipped");
+          flippedCards = [];
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>
+
+<!-- <img src="assets/img/21.jpg" alt="test"> -->
